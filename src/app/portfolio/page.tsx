@@ -31,6 +31,14 @@ export default async function PortfolioPage() {
             fabricated client claim. Open any case study to inspect architecture, workflows, and
             source repositories.
           </p>
+          <a
+            href="https://portfolio-kveu.onrender.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#FFDA00] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#080808] hover:bg-white transition-colors"
+          >
+            View Yashraj Mishra&apos;s Portfolio <ArrowUpRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
 
@@ -61,7 +69,7 @@ export default async function PortfolioPage() {
                 <div>
                   <h3 className="font-display text-2xl font-bold text-white">Sudhanshu Verma</h3>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#FFDA00]">
-                    13 Showcased Websites • Digital Marketing &amp; SEO
+                    50+ Websites • Digital Marketing &amp; SEO
                   </p>
                 </div>
                 <a
@@ -103,7 +111,7 @@ export default async function PortfolioPage() {
                 <div>
                   <h3 className="font-display text-2xl font-bold text-white">Chandrakant Verma</h3>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#FFDA00]">
-                    7 Live Websites • Website Development
+                    70+ Websites • Website Development
                   </p>
                 </div>
                 <a
