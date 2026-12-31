@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="accidentml">
+  <defs>
+    <pattern id="grid-accidentml" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="ygrad-accidentml" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFDA00"/>
+      <stop offset="100%" stop-color="#D4B500"/>
+    </linearGradient>
+    <radialGradient id="glow-accidentml" cx="70%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FFDA00" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFDA00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-accidentml">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" fill="#080808"/>
+  <rect width="1200" height="760" fill="url(#grid-accidentml)"/>
+  <rect width="1200" height="760" fill="url(#glow-accidentml)"/>
+  <g transform="translate(620,160)">
+    <rect width="480" height="390" rx="18" fill="#141414" stroke="rgba(255,255,255,0.14)"/>
+    <text x="36" y="54" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#FFDA00" letter-spacing="1.5">FEATURE IMPORTANCE MATRIX</text>
+    
+      <text x="36" y="110" font-family="Arial,sans-serif" font-size="14" fill="#DDDDDD">Road Surface</text>
+      <rect x="155" y="94" width="290" height="20" rx="6" fill="#232323"/>
+      <rect x="155" y="94" width="272" height="20" rx="6" fill="#FFDA00"/>
+    
+      <text x="36" y="162" font-family="Arial,sans-serif" font-size="14" fill="#DDDDDD">Lighting</text>
+      <rect x="155" y="146" width="290" height="20" rx="6" fill="#232323"/>
+      <rect x="155" y="146" width="221" height="20" rx="6" fill="#FFFFFF"/>
+    
+      <text x="36" y="214" font-family="Arial,sans-serif" font-size="14" fill="#DDDDDD">Weather</text>
+      <rect x="155" y="198" width="290" height="20" rx="6" fill="#232323"/>
+      <rect x="155" y="198" width="178.5" height="20" rx="6" fill="#FFDA00"/>
+    
+      <text x="36" y="266" font-family="Arial,sans-serif" font-size="14" fill="#DDDDDD">Vehicle Type</text>
+      <rect x="155" y="250" width="290" height="20" rx="6" fill="#232323"/>
+      <rect x="155" y="250" width="148.75" height="20" rx="6" fill="#FFFFFF"/>
+    
+      <text x="36" y="318" font-family="Arial,sans-serif" font-size="14" fill="#DDDDDD">Junction</text>
+      <rect x="155" y="302" width="290" height="20" rx="6" fill="#232323"/>
+      <rect x="155" y="302" width="110.5" height="20" rx="6" fill="#A5A5A5"/>
+    
+  </g>
+  <g transform="translate(80,195)">
+    <text x="0" y="0" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#FFDA00" letter-spacing="3">CLASSIFICATION ML</text>
+    <text x="0" y="84" font-family="Arial,sans-serif" font-size="60" font-weight="900" fill="#FFFFFF" letter-spacing="-2">ACCIDENT</text>
+    <text x="0" y="150" font-family="Arial,sans-serif" font-size="60" font-weight="900" fill="#FFDA00" letter-spacing="-2">SEVERITY ML</text>
+    <text x="0" y="210" font-family="Arial,sans-serif" font-size="21" fill="#A5A5A5">Multi-factor crash risk prediction</text>
+    <text x="0" y="242" font-family="Arial,sans-serif" font-size="21" fill="#A5A5A5">using XGBoost &amp; Scikit-learn.</text>
+    <text x="0" y="296" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#FFDA00">PYTHON • XGBOOST • PANDAS • STREAMLIT</text>
+  </g>
+  <text x="80" y="695" font-family="Arial,sans-serif" font-size="13" fill="#666666" letter-spacing="2">JYNTRA • TEAM PORTFOLIO ARCHIVE 06</text>
+</svg>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="houseml">
+  <defs>
+    <pattern id="grid-houseml" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="ygrad-houseml" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFDA00"/>
+      <stop offset="100%" stop-color="#D4B500"/>
+    </linearGradient>
+    <radialGradient id="glow-houseml" cx="70%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FFDA00" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFDA00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-houseml">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" fill="#080808"/>
+  <rect width="1200" height="760" fill="url(#grid-houseml)"/>
+  <rect width="1200" height="760" fill="url(#glow-houseml)"/>
+  <g transform="translate(620,160)">
+    <rect width="480" height="390" rx="18" fill="#141414" stroke="rgba(255,255,255,0.14)"/>
+    <text x="36" y="54" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#FFDA00" letter-spacing="1.5">5-CITY SIMULATED VALUATION DEMO</text>
+    <polyline points="48,300 120,250 205,270 290,170 375,190 440,110" fill="none" stroke="#FFDA00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="48" cy="300" r="8" fill="#080808" stroke="#FFDA00" stroke-width="3"/><circle cx="120" cy="250" r="8" fill="#080808" stroke="#FFDA00" stroke-width="3"/><circle cx="205" cy="270" r="8" fill="#080808" stroke="#FFDA00" stroke-width="3"/><circle cx="290" cy="170" r="8" fill="#080808" stroke="#FFDA00" stroke-width="3"/><circle cx="375" cy="190" r="8" fill="#080808" stroke="#FFDA00" stroke-width="3"/><circle cx="440" cy="110" r="8" fill="#080808" stroke="#FFDA00" stroke-width="3"/>
+    <g transform="translate(36,336)" font-family="Arial,sans-serif" font-size="12" fill="#A5A5A5">
+      <text x="0" y="0">SIMULATED HOUSING DATA • FASTAPI + XGBOOST</text>
+    </g>
+  </g>
+  <g transform="translate(80,195)">
+    <text x="0" y="0" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#FFDA00" letter-spacing="3">REGRESSION API</text>
+    <text x="0" y="84" font-family="Arial,sans-serif" font-size="60" font-weight="900" fill="#FFFFFF" letter-spacing="-2">HOUSE PRICE</text>
+    <text x="0" y="150" font-family="Arial,sans-serif" font-size="60" font-weight="900" fill="#FFDA00" letter-spacing="-2">PREDICTION</text>
+    <text x="0" y="210" font-family="Arial,sans-serif" font-size="21" fill="#A5A5A5">Property estimation demo across</text>
+    <text x="0" y="242" font-family="Arial,sans-serif" font-size="21" fill="#A5A5A5">five Indian cities (simulated data).</text>
+    <text x="0" y="296" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#FFDA00">FASTAPI • PANDAS • XGBOOST • JS</text>
+  </g>
+  <text x="80" y="695" font-family="Arial,sans-serif" font-size="13" fill="#666666" letter-spacing="2">JYNTRA • TEAM PORTFOLIO ARCHIVE 07</text>
+</svg>
