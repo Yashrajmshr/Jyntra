@@ -807,7 +807,7 @@ Every extra second of mobile load time or confusing shipping policy quietly taxe
         "Business Automation",
       ],
       stack: ["Python", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "FastAPI", "PyTorch", "XGBoost", "SQL", "Firestore"],
-      email: "yashraj.mishra.dev@gmail.com",
+      email: "jyntra23@gmail.com",
       githubUrl: "https://github.com/Yashrajmshr",
       portfolioUrl: "https://portfolio-kveu.onrender.com",
       verified: true,

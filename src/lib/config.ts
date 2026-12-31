@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     "Jyntra brings technology, software engineering, artificial intelligence, creative production, and performance marketing together to build digital products and campaigns that help businesses grow.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "yashraj.mishra.dev@gmail.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "jyntra23@gmail.com",
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/[^0-9]/g, ""),
   socials: {
     github: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/Yashrajmshr",

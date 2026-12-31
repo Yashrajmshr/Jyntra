@@ -20,7 +20,7 @@ services:
       - key: NEXT_PUBLIC_SITE_URL
         sync: false
       - key: NEXT_PUBLIC_CONTACT_EMAIL
-        value: yashraj.mishra.dev@gmail.com
+        value: jyntra23@gmail.com
       - key: NEXT_PUBLIC_GITHUB_URL
         value: https://github.com/Yashrajmshr
       - key: USE_PRISMA
@@ -36,4 +36,4 @@ services:
       - key: EMAIL_FROM
         value: Jyntra <noreply@jyntra.in>
       - key: NOTIFICATION_TO_EMAIL
-        value: yashraj.mishra.dev@gmail.com
+        value: jyntra23@gmail.com
