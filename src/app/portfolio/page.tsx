@@ -54,15 +54,56 @@ export default async function PortfolioPage() {
           <div>
             <SectionEyebrow label="Live Team Portfolios" />
             <h2 className="mt-4 font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
-              Sudhanshu Verma &amp; <span className="text-[#FFDA00]">Chandrakant Verma.</span>
+              Yashraj, Sudhanshu &amp; <span className="text-[#FFDA00]">Chandrakant.</span>
             </h2>
             <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#A5A5A5]">
-              Verified live websites showcased directly from our team members&apos; personal
-              portfolios—across healthcare, e-commerce, automotive, education, and commercial brands.
+              Verified software, AI, and live website builds showcased directly from each team
+              member&apos;s portfolio.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            {/* Yashraj Mishra */}
+            <div className="rounded-3xl border border-[#FFDA00]/40 bg-[#121212] p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div>
+                  <h3 className="font-display text-2xl font-bold text-white">Yashraj Mishra</h3>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#FFDA00]">
+                    {projects.length} Featured Builds • Full-Stack &amp; AI/ML
+                  </p>
+                </div>
+                <a
+                  href="https://portfolio-kveu.onrender.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#FFDA00] px-4 py-2 text-xs font-extrabold text-[#080808]"
+                >
+                  Portfolio <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+              <div className="mt-5 grid grid-cols-1 gap-2.5">
+                {projects.map((proj) => (
+                  <a
+                    key={proj.id}
+                    href={proj.repoUrl || `/portfolio/${proj.slug}`}
+                    target={proj.repoUrl ? "_blank" : undefined}
+                    rel={proj.repoUrl ? "noopener noreferrer" : undefined}
+                    className="group flex items-start justify-between gap-2 rounded-xl border border-white/10 bg-[#080808] p-3.5 hover:border-[#FFDA00]/60 transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-display text-sm font-bold text-white group-hover:text-[#FFDA00] truncate">
+                        {proj.title}
+                      </p>
+                      <p className="text-[11px] text-[#A5A5A5] truncate">{proj.tagline}</p>
+                      <span className="mt-1 inline-block text-[10px] font-bold uppercase text-[#FFDA00]/80">
+                        {proj.category} • {proj.status}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#777] group-hover:text-[#FFDA00]" />
+                  </a>
+                ))}
+              </div>
+            </div>
             {/* Sudhanshu Verma */}
             <div className="rounded-3xl border border-white/10 bg-[#121212] p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
