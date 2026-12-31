@@ -1,0 +1,39 @@
+# Render Blueprint for JYNTRA (Next.js 15 App Router)
+# Deploy via: Render Dashboard -> New -> Blueprint -> connect your GitHub repo
+
+services:
+  - type: web
+    name: jyntra-website
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: npm run start -- -p $PORT
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_CONTACT_EMAIL
+        value: yashraj.mishra.dev@gmail.com
+      - key: NEXT_PUBLIC_GITHUB_URL
+        value: https://github.com/Yashrajmshr
+      - key: USE_PRISMA
+        value: "false"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: Jyntra <noreply@jyntra.in>
+      - key: NOTIFICATION_TO_EMAIL
+        value: yashraj.mishra.dev@gmail.com
