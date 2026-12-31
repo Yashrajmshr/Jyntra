@@ -16,7 +16,7 @@ export default function SeoServicePage() {
       title="Search Engine"
       highlight="Optimization."
       description="Ten disciplined pillars spanning classic Technical & Content SEO plus modern AI SEO, AEO, and GEO—preparing your site for Google Search, AI Overviews, ChatGPT Search, and Perplexity."
-      image="/images/real-ai.jpg"
+      image="/images/srv-seo.webp"
       route="/services/seo"
       serviceNameForForm="Search Engine Optimization (SEO / AEO / GEO)"
     >

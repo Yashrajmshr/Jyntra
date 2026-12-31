@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Play, Pause, Maximize2, X, Film, ArrowUpRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { RealVideo, footageDuration } from "@/components/home/RealVideo";
 
 export type ReelVariant = "tunnel" | "neural" | "bars" | "orbit";
 
@@ -215,7 +216,6 @@ interface ReelCardItem {
   code: string;
   title: string;
   subtitle: string;
-  duration: string;
   variant: ReelVariant;
   tags: string[];
   href: string;
@@ -227,7 +227,6 @@ const REEL_ITEMS: ReelCardItem[] = [
     code: "01",
     title: "Digital Platforms & 3D Web",
     subtitle: "High-speed Next.js storefronts, interactive portals & ERP architectures.",
-    duration: "00:18",
     variant: "tunnel",
     tags: ["Next.js", "GSAP", "Full-Stack"],
     href: "/services/website-development",
@@ -237,7 +236,6 @@ const REEL_ITEMS: ReelCardItem[] = [
     code: "02",
     title: "AI Neural & Automation Lab",
     subtitle: "BART NLP summarization, XGBoost models & autonomous workflows.",
-    duration: "00:24",
     variant: "neural",
     tags: ["PyTorch", "FastAPI", "NLP"],
     href: "/portfolio/legal-document-summarizer",
@@ -247,7 +245,6 @@ const REEL_ITEMS: ReelCardItem[] = [
     code: "03",
     title: "Growth & Signal Analytics",
     subtitle: "SEO/AEO/GEO visibility, Google Ads, Meta CAPI & funnel velocity.",
-    duration: "00:15",
     variant: "bars",
     tags: ["SEO / GEO", "Paid Media", "CRO"],
     href: "/services/digital-marketing",
@@ -257,7 +254,6 @@ const REEL_ITEMS: ReelCardItem[] = [
     code: "04",
     title: "Motion, Reels & Brand Films",
     subtitle: "Kinetic typography, color grading, VFX, 2D/3D animation & ad cuts.",
-    duration: "00:22",
     variant: "orbit",
     tags: ["Reels", "Grading", "VFX"],
     href: "/services/video-editing",
@@ -266,8 +262,16 @@ const REEL_ITEMS: ReelCardItem[] = [
 
 export function CinemaReelTheater() {
   const [activeModal, setActiveModal] = useState<ReelCardItem | null>(null);
-  const [playingId, setPlayingId] = useState<string>("reel-web");
+  const [playingId, setPlayingId] = useState<string | null>(null);
   const [pausedModal, setPausedModal] = useState(false);
+  useEffect(() => {
+    if (!activeModal) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveModal(null);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [activeModal]);
 
   return (
     <section className="relative overflow-hidden border-y border-white/10 bg-[#070707] py-20 lg:py-28">
@@ -282,28 +286,29 @@ export function CinemaReelTheater() {
               <span className="text-[#FFDA00]">kinetic systems.</span>
             </h2>
             <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#A5A5A5]">
-              Live 60fps procedural motion reels rendered directly in your browser—click any reel to
-              open fullscreen theater mode with playback controls.
+              Explore real-world stock footage inspired by our capabilities. Open any reel to watch it in the
+              theater with playback controls. Illustrative footage, not client work.
             </p>
           </div>
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-[#121212] px-4 py-2 text-xs font-bold text-[#CCCCCC]">
             <Sparkles className="h-4 w-4 text-[#FFDA00]" />
-            <span>Concept Motion Previews</span>
+            <span>Illustrative Stock Footage</span>
           </div>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {REEL_ITEMS.map((reel) => {
-            const isPlaying = playingId === reel.id;
+            const isPlaying = playingId === reel.id && !activeModal;
             return (
               <div
                 key={reel.id}
                 onMouseEnter={() => setPlayingId(reel.id)}
+                onMouseLeave={() => setPlayingId(null)}
                 className="group conic-glow-border"
               >
                 <div className="conic-glow-inner overflow-hidden">
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#080808]">
-                    <MotionReelCanvas variant={reel.variant} paused={!isPlaying} />
+                    <RealVideo variant={reel.variant} paused={!isPlaying} />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35" />
 
                     {/* Top Cinema Timecode */}
@@ -315,10 +320,10 @@ export function CinemaReelTheater() {
                             isPlaying && "animate-pulse"
                           )}
                         />
-                        REEL {reel.code} • {isPlaying ? "PLAYING" : "PAUSED"}
+                        REEL {reel.code} • STOCK PREVIEW
                       </span>
                       <span className="rounded-full bg-black/70 px-2.5 py-1 font-mono text-[10px] text-white/80">
-                        {reel.duration} / 60FPS
+                        {footageDuration(reel.variant)}
                       </span>
                     </div>
 
@@ -431,11 +436,11 @@ export function CinemaReelTheater() {
               </div>
 
               <div className="relative aspect-[16/9] w-full bg-[#050505]">
-                <MotionReelCanvas variant={activeModal.variant} paused={pausedModal} />
+                <RealVideo key={activeModal.id} variant={activeModal.variant} paused={pausedModal} userInitiated />
                 <div className="pointer-events-none absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div className="rounded-2xl bg-black/70 border border-white/15 px-5 py-4 backdrop-blur-md">
                     <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFDA00]">
-                      Concept Motion Preview • {activeModal.duration}
+                      Stock Footage Preview • {footageDuration(activeModal.variant)}
                     </p>
                     <p className="mt-1 text-sm text-white/90">{activeModal.subtitle}</p>
                   </div>

@@ -1,3 +1,4 @@
+import { portfolioCover, hasIllustrativeCover } from "@/lib/portfolio-media";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -111,10 +112,13 @@ export default async function ProjectCaseStudyPage({
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#121212]">
                 <img
-                  src={project.coverImage}
-                  alt={project.title}
+                  src={portfolioCover(project.coverImage)}
+                  alt={hasIllustrativeCover(project.coverImage) ? `Illustrative scene for ${project.title}` : project.title}
                   className="aspect-[16/10] w-full object-cover"
                 />
+                {hasIllustrativeCover(project.coverImage) && (
+                  <p className="px-4 py-3 text-xs text-[#A5A5A5]">AI-generated illustrative cover, not an actual client photo or product screenshot.</p>
+                )}
               </div>
             </div>
           </div>
@@ -171,6 +175,13 @@ export default async function ProjectCaseStudyPage({
               </p>
             </div>
           </div>
+
+          {hasIllustrativeCover(project.coverImage) && (
+            <figure className="overflow-hidden rounded-3xl border border-white/10 bg-[#121212]">
+              <img src={project.coverImage} alt={`Original project artwork for ${project.title}`} loading="lazy" decoding="async" className="max-h-[560px] w-full object-contain" />
+              <figcaption className="px-6 py-4 text-sm text-[#A5A5A5]">Original project illustration</figcaption>
+            </figure>
+          )}
 
           {/* System Architecture Diagram */}
           <div className="rounded-3xl border border-white/10 bg-[#121212] p-8">
@@ -235,13 +246,15 @@ export default async function ProjectCaseStudyPage({
                   className="group overflow-hidden rounded-2xl border border-white/10 bg-[#121212] hover:border-[#FFDA00]/60 transition-colors"
                 >
                   <img
-                    src={item.coverImage}
-                    alt={item.title}
+                    src={portfolioCover(item.coverImage)}
+                    loading="lazy"
+                    decoding="async"
+                    alt={hasIllustrativeCover(item.coverImage) ? `Illustrative scene for ${item.title}` : item.title}
                     className="aspect-[16/10] w-full object-cover"
                   />
                   <div className="p-5">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[#FFDA00]">
-                      {item.category}
+                      {item.category}{hasIllustrativeCover(item.coverImage) && " · Illustrative cover"}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-bold text-white group-hover:text-[#FFDA00]">
                       {item.title}

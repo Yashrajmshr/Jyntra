@@ -99,7 +99,7 @@ export default async function HomePage() {
       {/* GSAP SCROLL-LINKED KINETIC VELOCITY BAND */}
       <KineticScrollBand />
 
-      {/* INTERACTIVE 60FPS VIDEO / MOTION REEL THEATER */}
+      {/* INTERACTIVE STOCK FOOTAGE THEATER */}
       <CinemaReelTheater />
 
       {/* SECTION 3 — ABOUT JYNTRA (LIGHT CONTRAST BAND) */}
@@ -165,7 +165,11 @@ export default async function HomePage() {
                     End-to-End
                   </span>
                 </div>
-                <div className="mt-7 space-y-4">
+                <figure className="mt-5 overflow-hidden rounded-xl border border-white/10">
+                  <img src="/images/about-studio.webp" alt="Illustrative worktable with design sketches, camera and laptop" loading="lazy" decoding="async" className="aspect-[16/7] w-full object-cover" />
+                  <figcaption className="px-3 py-2 text-[10px] text-[#A5A5A5]">Illustrative studio scene</figcaption>
+                </figure>
+                <div className="mt-5 space-y-4">
                   {[
                     {
                       step: "01",
@@ -247,6 +251,8 @@ export default async function HomePage() {
                       <img
                         src={service.image}
                         alt={service.title}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute top-3 left-3 rounded-full bg-[#080808]/85 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFDA00]">
@@ -316,7 +322,7 @@ export default async function HomePage() {
               <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#444444]">
                 A curated demonstration gallery illustrating Jyntra&apos;s creative direction across
                 fashion, hardware, dining, real estate, social media, reels, and e-commerce. All
-                items below are clearly labelled as <strong>Concept Projects</strong>.
+                items below feature AI-generated editorial imagery and are clearly labelled as <strong>Concept Projects</strong>.
               </p>
             </Reveal>
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-black/15 bg-[#F5F5F5] px-4 py-2 text-xs font-bold uppercase tracking-wider">
@@ -328,10 +334,12 @@ export default async function HomePage() {
             {CREATIVE_CONCEPTS.map((item, idx) => (
               <Reveal key={item.id} delay={Math.min(idx * 0.04, 0.25)}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-[#F5F5F5] hover:border-black transition-colors">
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#080808]">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#080808]">
                     <img
                       src={item.image}
-                      alt={item.title}
+                      alt={`Photorealistic concept artwork for ${item.title}`}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute top-3 right-3 rounded-full bg-[#FFDA00] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#080808]">
@@ -445,6 +453,8 @@ export default async function HomePage() {
                   <img
                     src={post.coverImage}
                     alt={post.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </Link>

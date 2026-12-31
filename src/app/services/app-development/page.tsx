@@ -17,7 +17,7 @@ export default function AppDevelopmentPage() {
       title="App"
       highlight="Development."
       description="Native and cross-platform mobile applications engineered for smooth gestures, reliable offline/online sync, clean API orchestration, and confident App Store and Play Store releases."
-      image="/images/real-mobile.jpg"
+      image="/images/srv-app.webp"
       route="/services/app-development"
       serviceNameForForm="App Development"
     >

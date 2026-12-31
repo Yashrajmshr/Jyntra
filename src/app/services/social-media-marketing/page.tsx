@@ -17,7 +17,7 @@ export default function SocialMediaMarketingPage() {
       title="Social Media"
       highlight="Marketing."
       description="Cohesive content calendars, carousel design, short-form Reels & Shorts, paid social testing, creator collaborations, and transparent monthly reporting across every major platform."
-      image="/images/real-social.jpg"
+      image="/images/srv-smm.webp"
       route="/services/social-media-marketing"
       serviceNameForForm="Social Media Marketing"
     >

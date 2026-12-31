@@ -29,7 +29,7 @@ export const serviceLinks = [
     href: "/services/website-development",
     category: "Engineering",
     description: "Custom web apps, e-commerce, Shopify, WordPress, ERP, CRM, and AI automation.",
-    image: "/images/real-dev.jpg",
+    image: "/images/srv-web.webp",
   },
   {
     title: "App Development",
@@ -37,7 +37,7 @@ export const serviceLinks = [
     href: "/services/app-development",
     category: "Engineering",
     description: "Android, iOS, Flutter, React Native, enterprise, and AI-powered mobile apps.",
-    image: "/images/real-mobile.jpg",
+    image: "/images/srv-app.webp",
   },
   {
     title: "Digital Marketing",
@@ -45,7 +45,7 @@ export const serviceLinks = [
     href: "/services/digital-marketing",
     category: "Growth",
     description: "Full-funnel performance marketing, CRO, content, automation, and lead generation.",
-    image: "/images/real-dm.jpg",
+    image: "/images/srv-dm.webp",
   },
   {
     title: "Search Engine Optimization",
@@ -53,7 +53,7 @@ export const serviceLinks = [
     href: "/services/seo",
     category: "Growth",
     description: "On-page, off-page, technical, local, e-commerce, and AI SEO (AEO & GEO).",
-    image: "/images/real-ai.jpg",
+    image: "/images/srv-seo.webp",
   },
   {
     title: "Social Media Marketing",
@@ -61,7 +61,7 @@ export const serviceLinks = [
     href: "/services/social-media-marketing",
     category: "Growth",
     description: "Content creation, reels, platform strategy, community, influencer & UGC marketing.",
-    image: "/images/real-social.jpg",
+    image: "/images/srv-smm.webp",
   },
   {
     title: "Google Ads Management",
@@ -69,7 +69,7 @@ export const serviceLinks = [
     href: "/services/google-ads",
     category: "Paid Media",
     description: "Search, Display, YouTube, Shopping, Performance Max, and ROAS optimization.",
-    image: "/images/real-dev.jpg",
+    image: "/images/srv-gads.webp",
   },
   {
     title: "Meta Ads Management",
@@ -77,7 +77,7 @@ export const serviceLinks = [
     href: "/services/meta-ads",
     category: "Paid Media",
     description: "Facebook & Instagram ads, Pixel, Conversions API, A/B testing, and retargeting.",
-    image: "/images/real-mobile.jpg",
+    image: "/images/srv-mads.webp",
   },
   {
     title: "Video Editing",
@@ -85,7 +85,7 @@ export const serviceLinks = [
     href: "/services/video-editing",
     category: "Creative",
     description: "Cinematic edits, Reels, Shorts, motion graphics, color grading, VFX & AI video.",
-    image: "/images/real-social.jpg",
+    image: "/images/srv-video.webp",
   },
 ] as const;
 

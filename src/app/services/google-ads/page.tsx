@@ -17,7 +17,7 @@ export default function GoogleAdsPage() {
       title="Google Ads"
       highlight="Management."
       description="Intent-first Search, Display, YouTube, Shopping, and Performance Max campaigns built with rigorous negative keyword hygiene, accurate conversion tracking, and transparent reporting."
-      image="/images/real-dm.jpg"
+      image="/images/srv-gads.webp"
       route="/services/google-ads"
       serviceNameForForm="Google Ads Management"
     >

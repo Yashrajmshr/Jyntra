@@ -17,7 +17,7 @@ export default function VideoEditingPage() {
       title="Video"
       highlight="Editing."
       description="High-retention editing built for modern attention spans—from kinetic Instagram Reels and YouTube Shorts to crisp product ads, motion graphics, sound design, VFX, and color grading."
-      image="/images/real-video.jpg"
+      image="/images/srv-video.webp"
       route="/services/video-editing"
       serviceNameForForm="Video Editing & Motion Graphics"
     >

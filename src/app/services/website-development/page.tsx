@@ -17,7 +17,7 @@ export default function WebsiteDevelopmentPage() {
       title="Website"
       highlight="Development."
       description="From high-converting brand websites and Shopify storefronts to full-stack platforms, ERP/CRM systems, and AI business automation—engineered for speed, accessibility, and clean scale."
-      image="/images/real-dev.jpg"
+      image="/images/srv-web.webp"
       route="/services/website-development"
       serviceNameForForm="Website Development"
     >

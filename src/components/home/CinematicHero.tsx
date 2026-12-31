@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { MagneticWrap, SplitChars } from "@/components/MotionPrimitives";
 import { MotionReelCanvas, type ReelVariant } from "@/components/home/MotionReelCanvas";
+import { RealVideo } from "@/components/home/RealVideo";
 
 interface HeroScene {
   id: string;
@@ -83,24 +84,26 @@ export function CinematicHero() {
   const [paused, setPaused] = useState(false);
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [reelIdx, setReelIdx] = useState(0);
+  const [showreelPaused, setShowreelPaused] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const activeScene = HERO_SCENES[activeIndex];
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || showreelOpen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SCENES.length);
     }, 5800);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, showreelOpen]);
 
   useEffect(() => {
     if (!showreelOpen) return;
-    const id = window.setInterval(() => {
-      setReelIdx((prev) => (prev + 1) % HERO_SCENES.length);
-    }, 3200);
-    return () => window.clearInterval(id);
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowreelOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
   }, [showreelOpen]);
 
   const handleHeroMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -217,6 +220,7 @@ export function CinematicHero() {
               type="button"
               onClick={() => {
                 setReelIdx(activeIndex);
+                setShowreelPaused(false);
                 setShowreelOpen(true);
               }}
               className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/40 px-5 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white hover:border-[#FFDA00] hover:text-[#FFDA00] transition-colors cursor-pointer"
@@ -265,22 +269,22 @@ export function CinematicHero() {
                     <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
                   </div>
                   <span className="font-mono text-[10px] font-bold text-[#FFDA00]">
-                    JYNTRA.ENGINE / LIVE
+                    JYNTRA / STOCK PREVIEW
                   </span>
                 </div>
 
                 <div className="relative mt-3 aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#050505]">
                   <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.div
                       key={activeScene.id}
-                      src={activeScene.cardImage}
-                      alt={activeScene.cardTitle}
                       initial={{ opacity: 0, scale: 1.06 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.45 }}
-                      className="h-full w-full object-cover"
-                    />
+                      className="h-full w-full"
+                    >
+                      <RealVideo variant={activeScene.variant} poster={activeScene.cardImage} paused={paused || showreelOpen} />
+                    </motion.div>
                   </AnimatePresence>
                   <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#FFDA00]/20 to-transparent animate-scan" />
                 </div>
@@ -298,6 +302,7 @@ export function CinematicHero() {
                     type="button"
                     onClick={() => {
                       setReelIdx(activeIndex);
+                      setShowreelPaused(false);
                       setShowreelOpen(true);
                     }}
                     aria-label="Open showreel preview"
@@ -412,19 +417,30 @@ export function CinematicHero() {
               <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FFDA00]">
                   <Film className="h-4 w-4" />
-                  Jyntra Motion Showreel • Concept Preview
+                  Jyntra Showreel • Illustrative Stock Footage
                 </div>
-                <button
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowreelPaused((value) => !value)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-xs font-bold text-white hover:border-[#FFDA00]"
+                    aria-label={showreelPaused ? "Play showreel" : "Pause showreel"}
+                  >
+                    {showreelPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                    {showreelPaused ? "Play" : "Pause"}
+                  </button>
+                  <button
                   type="button"
                   onClick={() => setShowreelOpen(false)}
                   aria-label="Close showreel"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#FFDA00] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
-                </button>
+                  </button>
+                </div>
               </div>
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#050505]">
-                <MotionReelCanvas variant={HERO_SCENES[reelIdx].variant} />
+                <RealVideo key={reelIdx} variant={HERO_SCENES[reelIdx].variant} paused={showreelPaused} userInitiated loop={false} onEnded={() => setReelIdx((prev) => (prev + 1) % HERO_SCENES.length)} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
@@ -450,7 +466,7 @@ export function CinematicHero() {
                   <button
                     key={s.id}
                     type="button"
-                    onClick={() => setReelIdx(idx)}
+                    onClick={() => { setReelIdx(idx); setShowreelPaused(false); }}
                     className={`px-4 py-3 text-left text-xs font-bold transition-colors cursor-pointer ${
                       reelIdx === idx
                         ? "bg-[#FFDA00] text-[#080808]"

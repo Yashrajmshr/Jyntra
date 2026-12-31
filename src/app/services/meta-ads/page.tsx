@@ -17,7 +17,7 @@ export default function MetaAdsPage() {
       title="Meta Ads"
       highlight="Management."
       description="Creative-led Facebook and Instagram advertising reinforced by reliable Meta Pixel + server-side Conversions API tracking, structured A/B creative testing, and honest CPA/CPL/ROAS optimization."
-      image="/images/real-social.jpg"
+      image="/images/srv-mads.webp"
       route="/services/meta-ads"
       serviceNameForForm="Meta Ads Management"
     >

@@ -18,7 +18,7 @@ export default function DigitalMarketingPage() {
       title="Digital"
       highlight="Marketing."
       description="Integrated acquisition and retention systems built around real analytics, conversion-focused landing pages, and creative experimentation—never vanity metrics or empty guarantees."
-      image="/images/real-dm.jpg"
+      image="/images/srv-dm.webp"
       route="/services/digital-marketing"
       serviceNameForForm="Digital Marketing"
     >

@@ -7,6 +7,7 @@ import { ArrowUpRight, Github, Plus, Minus, ChevronRight } from "lucide-react";
 import type { ProjectItem } from "@/lib/types";
 import { FAQ_ITEMS, PROCESS_STEPS } from "@/data/seed";
 import { cn } from "@/lib/utils";
+import { portfolioCover, hasIllustrativeCover } from "@/lib/portfolio-media";
 
 export function PortfolioFilterGrid({
   projects,
@@ -89,10 +90,15 @@ export function PortfolioFilterGrid({
                 className="relative block aspect-[16/10] w-full overflow-hidden bg-[#080808]"
               >
                 <img
-                  src={project.coverImage}
-                  alt={project.title}
+                  src={portfolioCover(project.coverImage)}
+                  loading="lazy"
+                  decoding="async"
+                  alt={hasIllustrativeCover(project.coverImage) ? `Illustrative scene for ${project.title}` : project.title}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+                {hasIllustrativeCover(project.coverImage) && (
+                  <span className="absolute bottom-3 right-3 rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-medium text-white">Illustrative cover</span>
+                )}
                 <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                   <span className="rounded-full bg-[#080808]/85 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFDA00] backdrop-blur-sm">
                     {project.category}

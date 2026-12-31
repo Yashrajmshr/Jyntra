@@ -18,7 +18,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { MotionReelCanvas, type ReelVariant } from "@/components/home/MotionReelCanvas";
+import type { ReelVariant } from "@/components/home/MotionReelCanvas";
+import { RealVideo } from "@/components/home/RealVideo";
 
 interface EcosystemTab {
   id: string;
@@ -292,9 +293,9 @@ export function WebkulEcosystemSection() {
 
             <div className="lg:col-span-6 flex flex-col gap-4">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#050505]">
-                <MotionReelCanvas variant={current.variant} />
+                <RealVideo key={current.id} variant={current.variant} />
                 <div className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/75 border border-white/15 px-3 py-1 font-mono text-[10px] font-bold text-[#FFDA00]">
-                  LIVE MOTION VISUAL
+                  ILLUSTRATIVE FOOTAGE
                 </div>
               </div>
 

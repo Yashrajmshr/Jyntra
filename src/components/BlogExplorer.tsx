@@ -131,6 +131,8 @@ export function BlogExplorer({ posts }: { posts: BlogPost[] }) {
               <Link href={`/blogs/${post.slug}`} className="block aspect-[16/9] bg-[#080808] overflow-hidden">
                 <img
                   src={post.coverImage}
+                  loading="lazy"
+                  decoding="async"
                   alt={post.title}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

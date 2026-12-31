@@ -24,6 +24,14 @@ export function ServicePageShell({
   serviceNameForForm,
   children,
 }: ServicePageShellProps) {
+  // Only use the relevant illustrative clip, never pretend stock footage is a client deliverable.
+  const serviceVideo: Record<string, string> = {
+    "/services/website-development": "/videos/web.mp4",
+    "/services/digital-marketing": "/videos/growth.mp4",
+    "/services/seo": "/videos/ai.mp4",
+    "/services/video-editing": "/videos/cinema.mp4",
+  };
+  const video = serviceVideo[route];
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -92,7 +100,23 @@ export function ServicePageShell({
 
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#121212]">
-                <img src={image} alt={`${title} ${highlight}`} className="aspect-[16/10] w-full object-cover" />
+                {video ? (
+                  <>
+                    <video
+                      src={video}
+                      poster={image}
+                      controls
+                      muted
+                      playsInline
+                      preload="none"
+                      aria-label={`Illustrative stock footage for ${title} ${highlight}`}
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                    <p className="px-4 py-3 text-xs text-[#A5A5A5]">Illustrative stock preview</p>
+                  </>
+                ) : (
+                  <img src={image} alt={`${title} ${highlight}`} className="aspect-[16/10] w-full object-cover" />
+                )}
               </div>
             </div>
           </div>

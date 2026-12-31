@@ -234,9 +234,9 @@ export function MarketingFunnelDashboard({ title = "Campaign Funnel Preview" }: 
 
 export function SocialFeedMockup() {
   const cards = [
-    { handle: "@brand.concept", tag: "Carousel", title: "Hook → Value → Save", img: "/images/concept-social.svg" },
-    { handle: "@brand.concept", tag: "Reel 9:16", title: "Kinetic Product Cut", img: "/images/concept-reels.svg" },
-    { handle: "@brand.concept", tag: "Drop Ad", title: "Editorial Launch Frame", img: "/images/concept-fashion.svg" },
+    { handle: "@brand.concept", tag: "Carousel", title: "Hook → Value → Save", img: "/images/concept-social.webp" },
+    { handle: "@brand.concept", tag: "Reel 9:16", title: "Kinetic Product Cut", img: "/images/concept-reels.webp" },
+    { handle: "@brand.concept", tag: "Drop Ad", title: "Editorial Launch Frame", img: "/images/concept-fashion.webp" },
   ];
 
   return (

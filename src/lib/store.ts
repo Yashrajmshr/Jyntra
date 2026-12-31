@@ -9,6 +9,27 @@ const DB_FILE = path.join(DATA_DIR, "jyntra-db.json");
 
 let writeQueue: Promise<unknown> = Promise.resolve();
 
+// Upgrade only our legacy built-in assets, never custom media selected in Admin.
+const LEGACY_ASSETS: Record<string, string> = {
+  "/images/blog-seo.svg": "/images/srv-seo.webp",
+  "/images/blog-nextjs.svg": "/images/srv-web.webp",
+  "/images/blog-automation.svg": "/images/real-ai.jpg",
+  "/images/blog-meta.svg": "/images/srv-mads.webp",
+  "/images/blog-mobile.svg": "/images/srv-app.webp",
+  "/images/blog-ml.svg": "/images/reel-ai.webp",
+  "/images/blog-reels.svg": "/images/srv-video.webp",
+  "/images/blog-ecommerce.svg": "/images/concept-ecommerce.webp",
+  "/images/srv-web.svg": "/images/srv-web.webp",
+  "/images/srv-app.svg": "/images/srv-app.webp",
+  "/images/srv-dm.svg": "/images/srv-dm.webp",
+  "/images/srv-seo.svg": "/images/srv-seo.webp",
+  "/images/srv-smm.svg": "/images/srv-smm.webp",
+  "/images/srv-gads.svg": "/images/srv-gads.webp",
+  "/images/srv-mads.svg": "/images/srv-mads.webp",
+  "/images/srv-video.svg": "/images/srv-video.webp",
+};
+const upgradeAsset = (url: string) => LEGACY_ASSETS[url] ?? url;
+
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
@@ -20,9 +41,9 @@ async function ensureDbFile(): Promise<JyntraDatabase> {
     return {
       enquiries: parsed.enquiries ?? clone(INITIAL_DB.enquiries),
       projects: parsed.projects ?? clone(INITIAL_DB.projects),
-      blogs: parsed.blogs ?? clone(INITIAL_DB.blogs),
+      blogs: (parsed.blogs ?? clone(INITIAL_DB.blogs)).map((post) => ({ ...post, coverImage: upgradeAsset(post.coverImage) })),
       team: parsed.team ?? clone(INITIAL_DB.team),
-      services: parsed.services ?? clone(INITIAL_DB.services),
+      services: (parsed.services ?? clone(INITIAL_DB.services)).map((service) => ({ ...service, image: service.image ? upgradeAsset(service.image) : service.image })),
       media: parsed.media ?? clone(INITIAL_DB.media),
       content: parsed.content ?? clone(INITIAL_DB.content),
       seo: parsed.seo ?? clone(INITIAL_DB.seo),

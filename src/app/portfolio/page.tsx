@@ -199,7 +199,7 @@ export default async function PortfolioPage() {
             Concept <span className="bg-[#FFDA00] px-2">Creative Projects.</span>
           </h2>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#444]">
-            These visual campaigns illustrate creative direction and are explicitly labelled as
+            These visual campaigns use AI-generated editorial photography to illustrate creative direction and are explicitly labelled as
             demonstration Concept Projects.
           </p>
 
@@ -209,8 +209,8 @@ export default async function PortfolioPage() {
                 key={item.id}
                 className="overflow-hidden rounded-2xl border border-black/10 bg-white"
               >
-                <div className="relative aspect-square overflow-hidden bg-[#080808]">
-                  <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
+                <div className="relative aspect-[3/2] overflow-hidden bg-[#080808]">
+                  <img src={item.image} alt={`Photorealistic concept artwork for ${item.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   <span className="absolute top-3 right-3 rounded-full bg-[#FFDA00] px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#080808]">
                     Concept
                   </span>

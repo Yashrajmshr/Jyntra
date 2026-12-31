@@ -14,7 +14,8 @@ export default function AboutPage() {
   return (
     <>
       <section className="border-b border-white/10 bg-[#080808] py-20 lg:py-28 editorial-grid">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
+          <div>
           <SectionEyebrow label="About Jyntra" />
           <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.95] tracking-tight">
             Built at the intersection of <span className="text-[#FFDA00]">code &amp; culture.</span>
@@ -25,6 +26,11 @@ export default function AboutPage() {
             tracking defines your paid media efficiency, and your creative direction decides whether
             people pause or scroll past.
           </p>
+          </div>
+          <figure className="overflow-hidden rounded-3xl border border-white/15 bg-[#121212]">
+            <img src="/images/about-studio.webp" alt="Illustrative technology and creative worktable with design sketches, camera and laptop" className="aspect-[3/2] w-full object-cover" />
+            <figcaption className="px-4 py-3 text-xs text-[#A5A5A5]">Illustrative studio scene</figcaption>
+          </figure>
         </div>
       </section>
 
